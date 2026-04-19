@@ -1,23 +1,26 @@
 @echo off
 color 0A
 echo ========================================================
-echo Starting Premium Scrollytelling Experience
+echo    CoinPredict AI — Starting All Services
 echo ========================================================
 echo.
 
-cd frontend
+:: Start Backend
+echo [1/2] Starting Backend (FastAPI)...
+start cmd /k "C: && cd C:\Users\user\Desktop\CoinPredictAI_new\backend && C:\Users\user\Desktop\CoinPredictAI_new\backend\venv\Scripts\python.exe -m uvicorn main:app --reload"
 
-if not exist out\ (
-    echo [INFO] Static build not found. Running Next.js build...
-    call npm run build
-) else (
-    echo [INFO] Static build found.
-)
+:: Small delay
+timeout /t 5 /nobreak >nul
+
+:: Start Frontend
+echo [2/2] Starting Frontend (Next.js)...
+start cmd /k "C: && cd C:\Users\user\Desktop\CoinPredictAI_new\frontend && npm run dev"
 
 echo.
-echo [SUCCESS] Serving your local webpage!
-echo Open your browser and go to the link shown below:
+echo ========================================================
+echo    Both services starting!
+echo    Frontend  ->  http://localhost:3000
+echo    Backend   ->  http://localhost:8000
+echo ========================================================
 echo.
-
-call npx serve@latest out
 pause
